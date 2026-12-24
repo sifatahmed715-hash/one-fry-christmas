@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-cream: #faf3e3;
+  --color-paper: #fffdf7;
+  --color-cream-deep: #f2e6cc;
+  --color-ink: #1f1a17;
+  --color-ink-muted: #5a5047;
+  --color-fry-gold: #f5b841;
+  --color-fry-gold-hover: #eaa520;
+  --color-fry-pale: #fce08b;
+  --color-fry-deep: #d98d26;
+  --color-xmas-red: #d63b32;
+  --color-xmas-red-dark: #b52a22;
+  --color-pine: #4d7c5b;
+  --color-pine-soft: #e5f0e8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-cream);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.bg-dot-grid {
+  background-color: #faf3e3;
+  background-image: radial-gradient(rgba(31, 26, 23, 0.11) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+
+.bg-dot-grid-fine {
+  background-color: #faf3e3;
+  background-image: radial-gradient(rgba(31, 26, 23, 0.13) 1.25px, transparent 1.25px);
+  background-size: 16px 16px;
+}
+
+.sticker-border {
+  border: 2px solid #1f1a17;
+}
+
+.sticker-shadow-lg {
+  box-shadow: 6px 6px 0px #1f1a17;
+}
+
+.sticker-shadow {
+  box-shadow: 4px 4px 0px #1f1a17;
+}
+
+.sticker-shadow-sm {
+  box-shadow: 3px 3px 0px #1f1a17;
+}
+
+.sticker-shadow-xs {
+  box-shadow: 2px 2px 0px #1f1a17;
+}
+
+.sticker-btn {
+  border: 2px solid #1f1a17;
+  box-shadow: 3px 3px 0px #1f1a17;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.sticker-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #1f1a17;
+}
+
+.sticker-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #1f1a17;
+}
+
+.bucket-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #d63b32 0px,
+    #d63b32 18px,
+    #c33128 18px,
+    #c33128 36px
+  );
+}
+
+.bucket-trapezoid {
+  clip-path: polygon(4% 0%, 96% 0%, 86% 100%, 14% 100%);
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(14px, 20vh, 0) rotate(90deg);
+  }
+  50% {
+    transform: translate3d(-12px, 50vh, 0) rotate(180deg);
+  }
+  75% {
+    transform: translate3d(10px, 80vh, 0) rotate(270deg);
+  }
+  100% {
+    transform: translate3d(-6px, 110vh, 0) rotate(360deg);
+  }
+}
+
+.animate-snowfall {
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fryCrunch {
+  0% {
+    transform: translateX(-50%) rotate(var(--fry-rotate, 0deg)) scale(1, 1);
+    opacity: 1;
+  }
+  22% {
+    transform: translateX(-50%) rotate(calc(var(--fry-rotate, 0deg) - 10deg)) scale(1.08, 0.84);
+    opacity: 1;
+  }
+  48% {
+    transform: translateX(-50%) rotate(calc(var(--fry-rotate, 0deg) + 10deg)) scale(1.18, 0.56);
+    opacity: 1;
+  }
+  72% {
+    transform: translateX(-50%) rotate(calc(var(--fry-rotate, 0deg) - 6deg)) scale(0.75, 0.25);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(-50%) rotate(calc(var(--fry-rotate, 0deg) + 8deg)) scale(0.15, 0.05);
+    opacity: 0;
+  }
+}
+
+.animate-fry-crunch {
+  animation: fryCrunch 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+}
+
+@keyframes floatUpFry {
+  0% {
+    transform: translate(-50%, 0) scale(0.72) rotate(-4deg);
+    opacity: 0;
+  }
+  18% {
+    transform: translate(-50%, -14px) scale(1.08) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -72px) scale(0.95) rotate(-3deg);
+    opacity: 0;
+  }
+}
+
+.animate-float-up-fry {
+  animation: floatUpFry 880ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes voucherReveal {
+  0% {
+    transform: scale(0.97);
+  }
+  55% {
+    transform: scale(1.015);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-voucher-reveal {
+  animation: voucherReveal 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes gentleBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-gentle-bob {
+  animation: gentleBob 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-snowfall,
+  .animate-gentle-bob {
+    animation: none !important;
+  }
+}
